@@ -1,0 +1,232 @@
+.feed-wrapper {
+  max-width: 520px;
+  margin: 28px auto;
+  padding: 0 16px 32px;
+  animation: fadeInUp 0.5s ease;
+}
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.feed-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: #26392f;
+  font-size: 18px;
+}
+
+.feed-brand small {
+  display: block;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.feed-paw {
+  font-size: 22px;
+}
+
+.feed-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feed-logout-button {
+  min-height: 42px;
+  border: 1px solid #d7ded5;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #486150;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.feed-logout-button--bottom {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.feed-add-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #3f6b4e;
+  color: white;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(63, 107, 78, 0.22);
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.feed-add-button:hover {
+  background: #345a41;
+}
+
+.feed-add-button:active {
+  transform: scale(0.92);
+}
+
+.feed-state {
+  border: 1px solid #d7ded5;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #526158;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.feed-state--error {
+  border-color: #fecaca;
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.feed-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(31, 41, 55, 0.08);
+}
+
+.feed-time {
+  flex-shrink: 0;
+  margin: 0;
+  color: #7b827c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.feed-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #eef3ef;
+  overflow: hidden;
+}
+
+.feed-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.feed-photo-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #3f6b4e;
+}
+
+.feed-photo-placeholder span {
+  font-size: 42px;
+}
+
+.feed-photo-placeholder small {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.feed-content {
+  padding: 13px 14px 15px;
+}
+
+.feed-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.feed-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feed-status,
+.feed-animal-type {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.feed-status-lost {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.feed-status-seen {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.feed-status-found {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.feed-animal-type {
+  flex-shrink: 0;
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.feed-map-link {
+  display: inline-flex;
+  margin-top: 10px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.feed-map-link:hover {
+  text-decoration: underline;
+}
+
+.feed-title {
+  margin: 0;
+  color: #202421;
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.feed-description {
+  margin: 8px 0 0;
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.5;
+}

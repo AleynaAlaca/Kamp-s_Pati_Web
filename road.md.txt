@@ -1,0 +1,112 @@
+🐾 Kampüs Pati — Proje Raporu
+
+Üniversite kampüsü içinde canlı hayvan yardım sistemi. Kullanıcılar yaralı/sahipsiz hayvanları fotoğraf, konum ve aciliyet bilgisiyle bildirebiliyor.
+
+
+🖥️ Backend (Laravel)
+
+Proje konumu: C:\Users\aley2\Desktop\Kampus_pati\kampus-pati
+
+Tamamlanan özellikler
+
+ÖzellikDurumAçıklamaRoute / Controller / Model / Migration✅Temel API iskeleti kurulduGET /api/reports✅Tüm ihbarları listelerPOST /api/reports✅Validation + JSON request handling ile yeni ihbar oluştururDosya yükleme (image)✅storage:link kuruldu, resimler storage/app/public/animal_reports/ altında saklanıyor, /storage/... üzerinden erişilebiliyorAuthentication (Sanctum)✅POST /api/register, POST /api/login, POST /api/logout çalışıyor, token üretiliyorKorumalı route'lar✅POST /api/reports artık auth:sanctum middleware'i ile korumalı, token'sız istek 401 alıyorOtomatik user_id atama✅İhbar oluşturulurken giriş yapan kullanıcının ID'si otomatik ekleniyorshow, update, destroy metodları✅ (kod yazıldı)Henüz Postman ile test edilmedi (kayıt olmadığı için ertelendi)
+
+Veritabanı yapısı (animal_reports tablosu)
+
+KolonZorunlu mu?Notidevetotomatik artanuser_idhayır (nullable)ileride auth zorunlu hale getirilebiliranimal_typeevetKedi/Köpek/Kuş vs.titleevetdescriptionhayırhealth_statushayırKritik/Stabil/Sağlıklılatitude / longitudeevet-90/90 ve -180/180 aralığındaimage_pathhayırdosya yolu, tam URL değilstatusevet (varsayılan open)open / in_progress / resolved
+
+Çözülen teknik sorunlar (geçmiş)
+
+
+404 hatası (1. kez): bootstrap/app.php içinde api: route tanımı eksikti → php artisan install:api ile çözüldü
+404 hatası (2. kez): Arka planda eski bir proje (todo-backend) için php artisan serve çalışıyordu, istekler yanlış projeye gidiyordu → eski php.exe süreçleri kapatılıp doğru projeden tek sunucu başlatılınca çözüldü
+Dosya yükleme hatası: Windows/Herd ortamında PHP'nin geçici (temp) dosya oluşturamaması → php.ini içinde upload_tmp_dir proje içinde bir klasöre açıkça yönlendirilerek çözüldü
+user_id NOT NULL hatası: Migration'da bazı kolonlar (user_id, description, health_status, image_path) yanlışlıkla zorunlu bırakılmıştı → yeni bir migration ile nullable() yapılarak düzeltildi
+
+
+Henüz yapılmayanlar / sıradakiler
+
+
+ show, update, destroy endpoint'lerinin Postman ile test edilmesi
+ React tarafı bağlanınca CORS ayarının (config/cors.php) yapılandırılması (henüz yapılmadı)
+ Kullanıcının sadece kendi ihbarını güncelleyip silebilmesi kuralı (yetkilendirme)
+
+
+
+🎨 Frontend (React + Vite, web)
+
+Proje konumu: C:\Users\aley2\Desktop\Kampus_pati\kampus-pati-web
+
+
+Not: Başlangıçta Flutter, sonra React Native + Expo düşünülmüştü. Kurulum karmaşıklığı nedeniyle React (web) üzerinde karar kılındı — mobil kurulum derdi olmadan, tarayıcıda çalışan bir uygulama.
+
+
+
+Kurulum
+
+
+Vite + React + JavaScript + ESLint ile proje oluşturuldu
+npm run dev ile http://localhost:5173 üzerinde çalışıyor
+
+
+Tamamlanan ekranlar (şu an sahte/örnek veriyle, backend'e henüz bağlı değil)
+
+1. Giriş ekranı
+
+
+Lavanta/pembemsi mor tonlarında, animasyonlu (kart yukarı süzülerek beliriyor, pati ikonu zıplıyor)
+Arka planda yukarı doğru süzülen pati emojileri animasyonu
+E-posta/şifre input'ları, "Giriş yap" butonu
+Şu an gerçek doğrulama yapmıyor — herhangi bir şey girip basınca doğrudan ihbar listesine geçiyor
+
+
+2. İhbar listesi (feed) ekranı
+
+
+Üstte "Kampüs Pati" başlığı ve yeni ihbar için mor "+" butonu
+Örnek 3 ihbar kartı (kedi/köpek/kuş), her birinde:
+
+Büyük resim alanı (72×72px, gerçek fotoğraf geldiğinde object-fit: cover ile düzgün kırpılacak şekilde hazır — şu an resim yok, pati ikonu placeholder olarak duruyor)
+Başlık, hayvan türü, zaman bilgisi
+Durum etiketi (açık = amber, inceleniyor = mavi, çözüldü = yeşil)
+
+
+
+
+
+Temizlenen teknik sorunlar
+
+
+Vite'ın varsayılan demo sayfası (React logosu, sayaç) tamamen kaldırıldı
+index.css içindeki eski Vite stilleri (#root genişlik sınırı, kenarlık çizgileri) temizlendi, sadeleştirildi
+
+
+Henüz yapılmayanlar / sıradakiler
+
+
+ Yeni ihbar formu ekranı (fotoğraf yükleme, hayvan türü seçimi, başlık/açıklama, sağlık durumu, harita ile konum seçimi)
+ Harita entegrasyonu — Leaflet + OpenStreetMap ile "konumumu kullan" (tarayıcı GPS) + sürüklenebilir pin ile düzeltme (plan hazır, henüz kodlanmadı)
+ Backend bağlantısı — şu an her şey sahte veriyle çalışıyor, henüz gerçek API'ye bağlanmadı:
+
+ config/cors.php ayarı (Laravel tarafında)
+ Giriş/kayıt formlarının /api/login, /api/register'a bağlanması, token'ın saklanması
+ İhbar listesinin gerçek /api/reports verisiyle doldurulması
+ Yeni ihbar formunun multipart/form-data ile /api/reports'a POST edilmesi (token + fotoğraf dahil)
+
+
+
+
+
+
+🧭 Genel yol haritası
+
+AşamaKonuDurumBackend Level 1Route / Controller / Model / Migration✅Backend Level 2POST / Validation / JSON✅Backend Level 3Dosya yükleme / Storage✅Backend Level 4Authentication (Sanctum)✅Backend CRUDshow / update / destroy✅ kod yazıldı, test edilmediFrontendGiriş ekranı tasarımı✅Frontendİhbar listesi tasarımı✅ (görsel alanı büyütüldü, gerçek veriye hazır)FrontendYeni ihbar formu tasarımı🔜 sıradaFrontendHarita entegrasyonu🔜 sırada (plan hazır)EntegrasyonFrontend ↔ Backend bağlantısı⏳ ertelendi — önce tüm ekranlar tasarlanacak
+
+
+📌 Önemli notlar
+
+
+Backend sunucusu: php artisan serve ile C:\Users\aley2\Desktop\Kampus_pati\kampus-pati klasöründen çalıştırılıyor (varsayılan http://127.0.0.1:8000)
+Frontend sunucusu: npm run dev ile C:\Users\aley2\Desktop\Kampus_pati\kampus-pati-web klasöründen çalıştırılıyor (http://localhost:5173)
+İkisi de aynı anda çalışır durumda olmalı, ayrı terminal pencerelerinde
+Şu an bilinçli olarak frontend-backend bağlantısı ertelendi; önce tüm arayüz ekranları (liste + form + harita) tamamlanacak, sonra hepsi tek seferde gerçek API'ye bağlanacak
