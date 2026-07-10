@@ -33,38 +33,24 @@ Project Note: This is a simple project I created as part of my journey to learn 
 - Leaflet and React Leaflet
 - CSS
 
+Project Structure
+
+```text
 Kampus_pati/
-|-- kampus-pati/                        # Laravel backend and REST API
-|   |-- app/
-|   |   |-- Http/Controllers/Api/       # Authentication and animal report controllers
-|   |   `-- Models/                     # Eloquent models such as User and AnimalReport
-|   |-- config/                         # Laravel and package configuration
-|   |-- database/
-|   |   |-- factories/                  # Test data factories
-|   |   |-- migrations/                 # Database table definitions and updates
-|   |   `-- seeders/                    # Optional initial database data
-|   |-- public/                         # Public entry point and linked uploaded files
-|   |-- routes/
-|   |   `-- api.php                     # Authentication and report API routes
-|   |-- storage/                        # Logs, cache, and uploaded animal images
-|   |-- tests/                          # Backend automated tests
-|   |-- .env.example                    # Example backend environment configuration
-|   |-- artisan                         # Laravel command-line tool
-|   `-- composer.json                   # PHP dependencies and backend scripts
+|-- kampus-pati/                 # Laravel backend and REST API
+|   |-- app/                     # Controllers and models
+|   |-- database/                # Migrations and seeders
+|   |-- routes/api.php           # API routes
+|   |-- storage/                 # Logs and uploaded images
+|   `-- composer.json            # Backend dependencies
 |
-|-- kampus-pati-web/                    # React frontend application
-|   |-- public/                         # Static public assets
-|   |-- src/
-|   |   |-- components/                 # Report feed, form, and location picker components
-|   |   |-- App.jsx                     # Main application, authentication, and API flow
-|   |   |-- App.css                     # Main application styles
-|   |   `-- main.jsx                    # React application entry point
-|   |-- eslint.config.js                # Frontend linting configuration
-|   |-- index.html                      # Vite HTML entry point
-|   |-- package.json                    # JavaScript dependencies and scripts
-|   `-- vite.config.js                  # Vite server and Laravel API proxy settings
+|-- kampus-pati-web/             # React frontend application
+|   |-- public/                  # Static assets
+|   |-- src/                     # Components, styles, and app logic
+|   |-- package.json             # Frontend dependencies
+|   `-- vite.config.js           # Vite and API proxy settings
 |
-`-- README.md   # Project documentation
+`-- README.md                    # Project documentation
 
 
 
