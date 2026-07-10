@@ -2,6 +2,10 @@
 
 Kampus Pati is a web application that helps university communities share and track reports about lost, seen, or found animals on campus. Users can publish a report with a photo, description, status, and map location, then view the latest reports in a shared feed.
 
+
+Project Note: This is a simple project I created as part of my journey to learn React and Laravel. I plan to start working on a mobile version in the near future. The project was developed entirely to improve my skills and strengthen my portfolio.
+
+
 ## Features
 
 - User registration and login
@@ -29,14 +33,40 @@ Kampus Pati is a web application that helps university communities share and tra
 - Leaflet and React Leaflet
 - CSS
 
-## Project Structure
-
-```text
 Kampus_pati/
-|-- kampus-pati/       # Laravel API
-|-- kampus-pati-web/   # React frontend
-`-- README.md
-```
+|-- kampus-pati/                        # Laravel backend and REST API
+|   |-- app/
+|   |   |-- Http/Controllers/Api/       # Authentication and animal report controllers
+|   |   `-- Models/                     # Eloquent models such as User and AnimalReport
+|   |-- config/                         # Laravel and package configuration
+|   |-- database/
+|   |   |-- factories/                  # Test data factories
+|   |   |-- migrations/                 # Database table definitions and updates
+|   |   `-- seeders/                    # Optional initial database data
+|   |-- public/                         # Public entry point and linked uploaded files
+|   |-- routes/
+|   |   `-- api.php                     # Authentication and report API routes
+|   |-- storage/                        # Logs, cache, and uploaded animal images
+|   |-- tests/                          # Backend automated tests
+|   |-- .env.example                    # Example backend environment configuration
+|   |-- artisan                         # Laravel command-line tool
+|   `-- composer.json                   # PHP dependencies and backend scripts
+|
+|-- kampus-pati-web/                    # React frontend application
+|   |-- public/                         # Static public assets
+|   |-- src/
+|   |   |-- components/                 # Report feed, form, and location picker components
+|   |   |-- App.jsx                     # Main application, authentication, and API flow
+|   |   |-- App.css                     # Main application styles
+|   |   `-- main.jsx                    # React application entry point
+|   |-- eslint.config.js                # Frontend linting configuration
+|   |-- index.html                      # Vite HTML entry point
+|   |-- package.json                    # JavaScript dependencies and scripts
+|   `-- vite.config.js                  # Vite server and Laravel API proxy settings
+|
+`-- README.md   # Project documentation
+
+
 
 ## Local Installation
 
@@ -120,3 +150,6 @@ Kampus Pati is currently under active development. New features and improvements
 ## License
 
 This project is intended for educational purposes.
+
+<img width="527" height="971" alt="image" src="https://github.com/user-attachments/assets/85dc6947-e713-4f53-a385-50fd501c04bc" />
+
